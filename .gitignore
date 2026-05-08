@@ -1,0 +1,39 @@
+# =============================================================================
+# .gitignore — Files and directories to exclude from version control
+# =============================================================================
+
+# --- Secrets (NEVER commit these) ---
+.env
+
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# --- Data files (large, not needed in repo) ---
+data/
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- FAISS vector database ---
+# The index files are large (100 MB+) and will be recreated automatically
+chatbot/faiss_index/
+
+
+TEAM_TASKS.html
+TEAM_TASKS.md

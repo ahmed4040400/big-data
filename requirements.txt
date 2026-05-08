@@ -1,0 +1,12 @@
+flask
+pandas
+numpy
+openpyxl
+langchain
+langchain-community
+langchain-openai
+langchain-google-genai
+langchain-text-splitters
+faiss-cpu
+requests
+python-dotenv

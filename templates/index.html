@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Intelligence — Sales Analytics Dashboard</title>
+    <meta name="description"
+        content="Premium real-time e-commerce sales analytics dashboard with interactive charts and KPI tracking.">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+
+<body>
+
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+        <p class="loader-text">Analyzing your data…</p>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ==================== THEME TOGGLE ==================== -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">🌙</button>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <nav class="sidebar" id="sidebar">
+        <div class="logo">⚡</div>
+        <a href="#hero" data-section="hero" title="Home">🏠</a>
+        <a href="#kpis" data-section="kpis" title="KPIs">📊</a>
+        <a href="#revenue-trend" data-section="revenue-trend" title="Revenue">💰</a>
+        <a href="#products" data-section="products" title="Products">📦</a>
+        <a href="#geography" data-section="geography" title="Geography">🌍</a>
+        <a href="#time-analysis" data-section="time-analysis" title="Time">⏰</a>
+        <a href="#customers" data-section="customers" title="Customers">👥</a>
+        <a href="#orders" data-section="orders" title="Orders">🧾</a>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main">
+
+        <!-- HERO -->
+        <section class="hero" id="hero">
+            <canvas id="particle-canvas"></canvas>
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+                <h1>E-Commerce Intelligence</h1>
+                <p class="subtitle">Real-time Sales Analytics Dashboard</p>
+                <div class="clock-row">
+                    <span id="current-date"></span>
+                    <span id="live-clock"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPIs -->
+        <section id="kpis">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-blue)"></span> Key Performance Indicators
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">💰</div>
+                    <div class="kpi-value" id="kpi-revenue">—</div>
+                    <div class="kpi-label">Total Revenue</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">📦</div>
+                    <div class="kpi-value" id="kpi-orders">—</div>
+                    <div class="kpi-label">Total Orders</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-value" id="kpi-customers">—</div>
+                    <div class="kpi-label">Total Customers</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-value" id="kpi-aov">—</div>
+                    <div class="kpi-label">Avg Order Value</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONTHLY REVENUE TREND -->
+        <section id="revenue-trend">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-purple)"></span> Revenue Analysis
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">📈</span>
+                        <h3>Monthly Revenue Trend</h3>
+                    </div>
+                    <p class="chart-insight">Track how revenue evolves over time across all markets.</p>
+                    <div class="chart-wrap tall"><canvas id="chartMonthlyRevenue"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-pink)"></span> Product Insights
+            </div>
+            <div class="charts-grid charts-2col">
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">🏆</span>
+                        <h3>Top 10 Products by Quantity</h3>
+                    </div>
+                    <p class="chart-insight">Best-selling products by unit volume.</p>
+                    <div class="chart-wrap medium"><canvas id="chartTopProducts"></canvas></div>
+                </div>
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">💎</span>
+                        <h3>Top 10 Products by Revenue</h3>
+                    </div>
+                    <p class="chart-insight">Highest revenue-generating product lines.</p>
+                    <div class="chart-wrap medium"><canvas id="chartTopProductsRev"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GEOGRAPHY -->
+        <section id="geography">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-teal)"></span> Geographic Distribution
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">🌍</span>
+                        <h3>Revenue by Country (excl. UK)</h3>
+                    </div>
+                    <p class="chart-insight">Top 10 international markets by total revenue.</p>
+                    <div class="chart-wrap medium"><canvas id="chartCountry"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIME ANALYSIS -->
+        <section id="time-analysis">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-yellow)"></span> Temporal Patterns
+            </div>
+            <div class="charts-grid charts-2col">
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">📅</span>
+                        <h3>Sales by Day of Week</h3>
+                    </div>
+                    <p class="chart-insight">Which days drive the most revenue?</p>
+                    <div class="chart-wrap medium"><canvas id="chartWeekday"></canvas></div>
+                </div>
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">⏰</span>
+                        <h3>Sales by Hour of Day</h3>
+                    </div>
+                    <p class="chart-insight">Discover peak shopping hours.</p>
+                    <div class="chart-wrap medium"><canvas id="chartHour"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-orange)"></span> Customer Analysis
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">👤</span>
+                        <h3>Top 10 Customers by Revenue</h3>
+                    </div>
+                    <p class="chart-insight">Highest-value customers driving business growth.</p>
+                    <div class="chart-wrap medium"><canvas id="chartCustomers"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONTHLY ORDERS -->
+        <section id="orders">
+            <div class="section-label">
+                <span class="dot" style="background:var(--accent-blue)"></span> Order Volume
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" data-observe>
+                    <div class="chart-header"><span class="chart-icon">🧾</span>
+                        <h3>Monthly Order Volume</h3>
+                    </div>
+                    <p class="chart-insight">Number of unique orders placed each month.</p>
+                    <div class="chart-wrap tall"><canvas id="chartMonthlyOrders"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /.main -->
+
+    <!-- Application Logic -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <!-- AI Chatbot -->
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+
+</html>
